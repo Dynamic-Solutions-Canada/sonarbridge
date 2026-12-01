@@ -10,7 +10,7 @@ The listing text is `listings.json` (title, short and full description for all n
 | Field | Play limit | Longest now |
 | --- | --- | --- |
 | `title` | 30 characters | 11 (en-US) |
-| `shortDescription` | 80 characters | 73 (fr-FR) |
+| `shortDescription` | 80 characters | 80 (fr-FR) |
 | `fullDescription` | 4,000 characters | 1,845 (de-DE) |
 | Release notes | 500 characters per locale | checked by `npm run check:release-notes` |
 

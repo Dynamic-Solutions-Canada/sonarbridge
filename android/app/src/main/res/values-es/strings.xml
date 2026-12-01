@@ -51,7 +51,7 @@
     <string name="network_note">"Al conectar, Android muestra las redes compatibles al alcance. Toca tu sonar en esa lista."</string>
     <string name="units_note">"Solo afecta a la pantalla. Los datos NMEA enviados a Navionics siempre usan unidades estándar."</string>
     <string name="style_note">"El estilo clásico imita el aspecto original de SonarPhone (fondo azul marino y ecos multicolor). Los marcadores de peces señalan ecos fuertes y aislados a media agua."</string>
-    <string name="filters_note">"La ganancia intensifica o atenúa todos los ecos; el filtro de ruido oculta los puntos débiles; la claridad de superficie atenúa la interferencia de la parte superior. Son los controles de visualización de SonarPhone, aplicados aquí al eco sin procesar. Cambian la imagen, no el sonar. Todos se aplican al instante."</string>
+    <string name="filters_note">"La ganancia intensifica o atenúa todos los ecos; el filtro de ruido oculta el moteado débil; la claridad de superficie atenúa la interferencia de la parte superior. Son los controles de visualización de la app SonarPhone, aplicados aquí al eco sin procesar. Cambian la imagen, no el sonar. Todos se aplican al instante."</string>
     <string name="beam_note">"Haz del transductor: el estrecho (200 kHz) alcanza mayor profundidad con más detalle; el ancho (83 kHz) cubre más superficie. Los 125 kHz son la frecuencia de los modelos de un solo haz, experimental en el SP200A. Se aplica en la próxima conexión."</string>
     <string name="range_note">"Fija el alcance del sonar en lugar de usar el automático (máximo 240 ft / 73 m). Puede mejorar el detalle en aguas poco profundas si el equipo redistribuye sus muestras; es experimental. Se aplica en la próxima conexión."</string>
     <string name="offset_note">"La corrección de quilla desplaza todas las lecturas de profundidad (positivo = más profundo) para indicar la profundidad bajo la quilla. La corrección de temperatura calibra la lectura con un termómetro conocido. Ambas afectan a la pantalla y a los datos enviados a Navionics."</string>
@@ -82,7 +82,7 @@
     <string name="about_support">"Soporte técnico"</string>
     <string name="about_license">"Licencia"</string>
     <string name="about_third_party_notices">"Avisos de terceros"</string>
-    <string name="about_tagline">"Sonar y datos de profundidad para tu Vexilar SonarPhone SP200A."</string>
+    <string name="about_tagline">"Convierte tu Vexilar SonarPhone en una sonda moderna y fuente de profundidad."</string>
     <string name="app_name">"SonarBridge"</string>
     <string name="language_heading">"Idioma de la app"</string>
     <string name="follow_device">"Usar idioma del dispositivo"</string>

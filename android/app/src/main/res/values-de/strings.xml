@@ -53,13 +53,13 @@
     <string name="style_note">"Der klassische Stil bildet die ursprüngliche SonarPhone-Ansicht nach (dunkelblauer Hintergrund, Regenbogen-Echos). Fischmarkierungen kennzeichnen starke, einzelne Echos im Freiwasser."</string>
     <string name="filters_note">"Die Verstärkung hebt alle Echos hervor oder schwächt sie ab; der Rauschfilter blendet schwache Störpunkte aus; die Oberflächenklarheit schwächt Störungen am oberen Rand ab. Diese Anzeigeregler aus SonarPhone werden hier auf das Rohecho angewendet. Sie ändern das Bild, nicht das Sonar. Alle wirken sofort."</string>
     <string name="beam_note">"Geberstrahl: Schmal (200 kHz) reicht mit mehr Details tiefer; breit (83 kHz) erfasst eine größere Fläche. 125 kHz ist die Frequenz der Einstrahlmodelle und beim SP200A experimentell. Gilt ab der nächsten Verbindung."</string>
-    <string name="range_note">"Fixiert die Reichweite des Sonars statt der Automatik (maximal 240 ft / 73 m). Kann Flachwasserdetails verbessern, wenn das Gerät seine Messpunkte neu verteilt; experimentell. Gilt ab der nächsten Verbindung."</string>
+    <string name="range_note">"Fixiert den Tiefenbereich des Sonars statt der Automatik (maximal 240 ft / 73 m). Kann Flachwasserdetails verbessern, wenn das Gerät seine Messpunkte neu verteilt; experimentell. Gilt ab der nächsten Verbindung."</string>
     <string name="offset_note">"Der Kielversatz verschiebt alle Tiefenwerte (positiv = tiefer), damit sie die Tiefe unter dem Kiel angeben. Der Temperaturversatz kalibriert den Wert anhand eines bekannten Thermometers. Beide gelten für die Anzeige und den Navionics-Datenstrom."</string>
     <string name="demo_note">"Damit lassen sich die Navionics-Kopplung und die Sonaransicht ohne eingeschaltete T-Box testen."</string>
     <string name="settings_note">"Die Einstellungen gelten ab der nächsten Verbindung. Bei aktiver Verbindung zuerst trennen und erneut verbinden."</string>
     <string name="summary_sonarphone">"beliebiges SonarPhone_*"</string>
     <string name="summary_tbox">"beliebige T-BOX-*"</string>
-    <string name="range_hint">"Gerätereichweite (%1$s, leer = automatisch)"</string>
+    <string name="range_hint">"Tiefenbereich des Geräts (%1$s, leer = automatisch)"</string>
     <string name="keel_hint">"Kielversatz (%1$s, +/-)"</string>
     <string name="temperature_hint">"Temperaturversatz (°%1$s, +/-)"</string>
     <string name="alarm_hint">"Alarmtiefe (%1$s, leer = aus)"</string>
@@ -82,7 +82,7 @@
     <string name="about_support">"Support"</string>
     <string name="about_license">"Lizenz"</string>
     <string name="about_third_party_notices">"Hinweise zu Drittanbietern"</string>
-    <string name="about_tagline">"Moderne Sonaranzeige und Tiefendaten für dein Vexilar SonarPhone SP200A."</string>
+    <string name="about_tagline">"Mach dein Vexilar SonarPhone zum modernen Fischfinder und zur Tiefenquelle."</string>
     <string name="app_name">"SonarBridge"</string>
     <string name="language_heading">"App-Sprache"</string>
     <string name="follow_device">"Gerätesprache verwenden"</string>
@@ -100,7 +100,7 @@
     <string name="demo_badge">"DEMO"</string>
     <string name="auto_range">"AUTO"</string>
     <string name="sonar_accessibility">"Sonaranzeige. Tiefe: %1$s. Temperatur: %2$s. %3$s."</string>
-    <string name="sonar_controls_accessibility">"Für Zoom unten links tippen. Mit Minus oder Plus die Reichweite anpassen oder die mittlere Taste für automatische Reichweite verwenden."</string>
+    <string name="sonar_controls_accessibility">"Für Zoom unten links tippen. Mit Minus oder Plus den Tiefenbereich anpassen oder die mittlere Taste für den automatischen Tiefenbereich verwenden."</string>
     <string name="no_reading">"Kein Messwert"</string>
     <string name="gain_percent">"%1$s%%"</string>
 </resources>

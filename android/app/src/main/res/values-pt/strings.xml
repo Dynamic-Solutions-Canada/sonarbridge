@@ -59,7 +59,7 @@
     <string name="settings_note">"As configurações são aplicadas na próxima conexão. Se já estiver conectado, desconecte e conecte novamente."</string>
     <string name="summary_sonarphone">"qualquer SonarPhone_*"</string>
     <string name="summary_tbox">"qualquer T-BOX-*"</string>
-    <string name="range_hint">"Alcance do dispositivo (%1$s, vazio = auto)"</string>
+    <string name="range_hint">"Alcance de profundidade do dispositivo (%1$s, vazio = auto)"</string>
     <string name="keel_hint">"Correção da quilha (%1$s, +/-)"</string>
     <string name="temperature_hint">"Correção de temperatura (°%1$s, +/-)"</string>
     <string name="alarm_hint">"Profundidade do alarme (%1$s, vazio = desativado)"</string>
@@ -82,7 +82,7 @@
     <string name="about_support">"Suporte"</string>
     <string name="about_license">"Licença"</string>
     <string name="about_third_party_notices">"Avisos de terceiros"</string>
-    <string name="about_tagline">"Sonar moderno e dados de profundidade para seu Vexilar SonarPhone SP200A."</string>
+    <string name="about_tagline">"Transforme seu Vexilar SonarPhone em um sonar moderno e fonte de profundidade."</string>
     <string name="app_name">"SonarBridge"</string>
     <string name="language_heading">"Idioma do app"</string>
     <string name="follow_device">"Usar idioma do dispositivo"</string>

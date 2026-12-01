@@ -66,7 +66,7 @@
     <string name="status_network">"Réseau : %1$s"</string>
     <string name="status_serial">"Numéro de série : %1$s"</string>
     <string name="status_master">"Maître : %1$s"</string>
-    <string name="status_frames">"Trames : %1$s (%2$s B)"</string>
+    <string name="status_frames">"Trames : %1$s (%2$s o)"</string>
     <string name="status_units">"Unités reçues : %1$s"</string>
     <string name="feet_converted">"pieds (convertis)"</string>
     <string name="status_received">"Dernière réception : %1$s"</string>
@@ -82,7 +82,7 @@
     <string name="about_support">"Assistance"</string>
     <string name="about_license">"Licence"</string>
     <string name="about_third_party_notices">"Mentions tierces"</string>
-    <string name="about_tagline">"Un sonar moderne et les données de profondeur de votre SonarPhone SP200A."</string>
+    <string name="about_tagline">"Transformez votre Vexilar SonarPhone en sondeur moderne et source de profondeur."</string>
     <string name="app_name">"SonarBridge"</string>
     <string name="language_heading">"Langue de l’application"</string>
     <string name="follow_device">"Suivre l’appareil"</string>

@@ -28,6 +28,7 @@ android/keystore/play-key.json
 /.artifacts/
 /.windows-build/
 /.worktrees/
+/.claude/worktrees/
 .secrets/
 .aws/
 .env

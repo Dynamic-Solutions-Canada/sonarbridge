@@ -9,9 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://play.google.com/store/apps/details?id=ca.dynamicsolutions.sonarbridge">
-    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get SonarBridge on Google Play" height="80">
-  </a>
+  <a href="https://play.google.com/store/apps/details?id=ca.dynamicsolutions.sonarbridge"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get SonarBridge on Google Play" height="83" align="middle"></a>
 </p>
 
 <p align="center">

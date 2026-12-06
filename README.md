@@ -15,6 +15,10 @@
 </p>
 
 <p align="center">
+  <img src="store-assets/play/feature-graphic.png" alt="SonarBridge feature graphic: the name SonarBridge and the line A modern fish finder for your phone on a dark blue background, beside an illustrated sonar view with echo marks, two fish and a brown bottom curve." width="760">
+</p>
+
+<p align="center">
   <img src="store-assets/play/screenshots/phone/01-sonar-dark.png" alt="Sonar tab in demo mode: a scrolling waterfall with fish echoes and the bottom, the current depth and water temperature, and the depth scale." width="250">
   &nbsp;
   <img src="store-assets/play/screenshots/phone/03-status-dark.png" alt="Status tab in demo mode: live depth, water temperature and battery voltage, with the Navionics pairing details (host 127.0.0.1, port 10110, TCP)." width="250">

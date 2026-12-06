@@ -83,7 +83,7 @@ Test protocol or lifecycle changes on a phone against the relevant state transit
 
 ## Release
 
-Use the `release` skill. Notes are committed per version in `release-notes/` before the tag. Pushing a `vX.Y.Z` tag runs `release.yml`: the CI gate, then the Play bundle uploaded to production as a draft with those notes, then Google's signed universal APK attached to the GitHub Release. Sending the draft to review is a separate, deliberate `play-publish` run with `publish_draft` (REL-7). Summary and recovery steps are under **Releases & updates** in `docs/development.md`.
+Use the `release` skill. Notes are committed per version in `release-notes/` before the tag. Pushing a `vX.Y.Z` tag runs `release.yml`: the CI gate, then the Play bundle uploaded to production as a draft with those notes, then Google's signed universal APK attached to the GitHub Release. Sending the draft to review is a separate, deliberate `play-publish` run with `publish_draft` (REL-7). Summary and recovery steps are under **Releases & updates** in `docs/development.md`. The skill ends by bringing the website's SonarBridge pages (today only the privacy policy) in line with the release and deploying them (REL-9, D-133), without waiting to be asked.
 
 ## Guidance map
 

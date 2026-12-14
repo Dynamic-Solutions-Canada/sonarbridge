@@ -3,9 +3,7 @@
 Scope: building, installing, driving, validating and releasing the Android app.
 Governs: `android/`, `.github/workflows/`, `scripts/`.
 
-The debug APK can be built and driven entirely over ADB. Its
-package is `ca.dynamicsolutions.sonarbridge`. Run commands from the repository
-root unless a section says otherwise.
+The debug APK can be built and driven entirely over ADB. Its package is `ca.dynamicsolutions.sonarbridge`. Run commands from the repository root unless a section says otherwise.
 
 ## Checks
 
@@ -31,8 +29,7 @@ Gradle tasks go through `scripts/gradle`. In CI, or with `SONARBRIDGE_GRADLE=loc
 
 ## Build
 
-The long-lived `sonarbridge-builder` container builds natively on the host architecture (x86_64 or arm64) and keeps the
-Gradle cache warm. Start it if it already exists but is stopped:
+The long-lived `sonarbridge-builder` container builds natively on the host architecture (x86_64 or arm64) and keeps the Gradle cache warm. Start it if it already exists but is stopped:
 
 ```sh
 docker start sonarbridge-builder
@@ -40,9 +37,7 @@ docker exec sonarbridge-builder ./gradlew assembleDebug
 stat android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The Gradle command must finish successfully, and the APK modification time must
-advance. Do not rely on the last output line alone because a failed build can
-still end with a configuration-cache message.
+The Gradle command must finish successfully, and the APK modification time must advance. Do not rely on the last output line alone because a failed build can still end with a configuration-cache message.
 
 If the builder does not exist, create it once:
 
@@ -66,18 +61,13 @@ docker run -d --name sonarbridge-builder --restart unless-stopped \
 
 The memory cap keeps a runaway build from exhausting the host: the Gradle daemon is limited to 2 GiB by `android/gradle.properties`, which leaves room for the Kotlin daemon and workers inside 5 GiB. Apply the same cap to an existing builder with `docker update --memory 5g --memory-swap 5g sonarbridge-builder`.
 
-The writable Java and Android homes are required when the host numeric UID has
-no passwd entry in the builder image; otherwise AGP tries to create `/.android`.
+The writable Java and Android homes are required when the host numeric UID has no passwd entry in the builder image; otherwise AGP tries to create `/.android`.
 
-The AAPT2 override (arm64 only) is container-local and gitignored. Do not add it to the
-committed `android/gradle.properties`, where it would break x86_64 builds.
-The pinned debug keystore at `android/keystore/debug.keystore` keeps
-`adb install -r` compatible across builds.
+The AAPT2 override (arm64 only) is container-local and gitignored. Do not add it to the committed `android/gradle.properties`, where it would break x86_64 builds. The pinned debug keystore at `android/keystore/debug.keystore` keeps `adb install -r` compatible across builds.
 
 ## Connect the phone
 
-The Pixel 9 Pro already trusts the ADB key in the host's Android configuration.
-Wireless debugging must still be enabled for its current network.
+The Pixel 9 Pro already trusts the ADB key in the host's Android configuration. Wireless debugging must still be enabled for its current network.
 
 ```sh
 adb devices
@@ -85,14 +75,9 @@ python3 scripts/find-phone.py <phone-ip>
 adb devices
 ```
 
-The script remembers successful endpoints in `~/.android/adb-endpoint` and
-rediscovers a rotated wireless-debugging port. If it has no usable saved
-endpoint, get `<phone-ip>` from **Settings > Developer options > Wireless
-debugging > IP address & Port**. Use the IP only.
+The script remembers successful endpoints in `~/.android/adb-endpoint` and rediscovers a rotated wireless-debugging port. If it has no usable saved endpoint, get `<phone-ip>` from **Settings > Developer options > Wireless debugging > IP address & Port**. Use the IP only.
 
-Do not guess the phone from randomized MAC addresses or scan the whole subnet.
-The Pixel does not reliably answer ICMP, other devices use randomized MACs,
-and ADB mDNS does not cross WSL2 NAT.
+Do not guess the phone from randomized MAC addresses or scan the whole subnet. The Pixel does not reliably answer ICMP, other devices use randomized MACs, and ADB mDNS does not cross WSL2 NAT.
 
 ## Install
 
@@ -102,9 +87,7 @@ adb shell pm grant ca.dynamicsolutions.sonarbridge android.permission.POST_NOTIF
 adb shell dumpsys package ca.dynamicsolutions.sonarbridge | grep lastUpdateTime
 ```
 
-Confirm that `lastUpdateTime` changed. A debug build and a release build use
-different signing keys, so switching between them can require one uninstall
-and will clear settings.
+Confirm that `lastUpdateTime` changed. A debug build and a release build use different signing keys, so switching between them can require one uninstall and will clear settings.
 
 ## Drive and observe
 
@@ -116,8 +99,7 @@ adb shell am start-foreground-service \
   -a ca.dynamicsolutions.sonarbridge.START
 ```
 
-Optional extras are `-e ssid X` for an exact SSID, `-e pattern PREFIX`,
-`-e pass Y`, `-e lograw true`, `-e udp 2000`, and `-e demo true`.
+Optional extras are `-e ssid X` for an exact SSID, `-e pattern PREFIX`, `-e pass Y`, `-e lograw true`, `-e udp 2000`, and `-e demo true`.
 
 Stop the service:
 
@@ -141,12 +123,7 @@ Pull raw frames after starting with `-e lograw true`:
 adb pull /sdcard/Android/data/ca.dynamicsolutions.sonarbridge/files/ ./frames/
 ```
 
-The state machine is `WIFI_WAIT → DISCOVER (FX @1 Hz) → RUN (FC @10 s) →
-DISCOVER` after 15 seconds of silence. `NEED_MASTER` means the T-Box is
-factory-fresh; run the official SonarPhone app once. The first connection can
-show Android's Wi-Fi approval dialog, which the user must accept on the phone.
-If the T-Box is off, stop the service after testing so the dialog does not
-reappear repeatedly.
+The state machine is `WIFI_WAIT → DISCOVER (FX @1 Hz) → RUN (FC @10 s) → DISCOVER` after 15 seconds of silence. `NEED_MASTER` means the T-Box is factory-fresh; run the official SonarPhone app once. The first connection can show Android's Wi-Fi approval dialog, which the user must accept on the phone. If the T-Box is off, stop the service after testing so the dialog does not reappear repeatedly.
 
 ### Emulator for demo mode and UI work
 
@@ -170,9 +147,7 @@ Raw log record format: `u64le wall-clock ms, u16le frame length, frame bytes`.
 
 ## Navionics pairing
 
-Menu → Paired devices → **+** → Host `127.0.0.1`, Port `10110`, Protocol TCP.
-Loopback TCP is verified with Navionics on Android. UDP on port 2000 remains a
-legacy fallback.
+Menu → Paired devices → **+** → Host `127.0.0.1`, Port `10110`, Protocol TCP. Loopback TCP is verified with Navionics on Android. UDP on port 2000 remains a legacy fallback.
 
 ## Validation checklist
 
@@ -183,10 +158,7 @@ legacy fallback.
 5. Phone keeps internet while attached to T-Box AP (browse in another app).
 6. Navionics pairs to 127.0.0.1:10110 and shows depth.
 7. Screen off 10+ min: stream continues (check FRAME counter in logcat).
-8. Enable Menu > SonarChart Live in Navionics while moving: our NMEA depth +
-   phone GPS should draw live personal bathymetry contours (the bridge acts
-   as a free Digital Yacht Sonar Server). Raw-sonar split view is NOT
-   possible because Garmin removed third-party sonar rendering after v19.
+8. Enable Menu > SonarChart Live in Navionics while moving: our NMEA depth + phone GPS should draw live personal bathymetry contours (the bridge acts as a free Digital Yacht Sonar Server). Raw-sonar split view is NOT possible because Garmin removed third-party sonar rendering after v19.
 
 ## Data the app keeps
 

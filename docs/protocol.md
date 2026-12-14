@@ -18,7 +18,7 @@ community findings.
 
 - T-Box runs its own AP. SSID varies per unit/firmware: McKeown's unit was
   `T-BOX-720`; Rewen's SP200A broadcasts `SonarPhone_65C0` (hex suffix likely
-  MAC-derived). Don't assume a pattern — treat the SSID as user input. Default
+  MAC-derived). Don't assume a pattern; treat the SSID as user input. Default
   WPA2 passphrase `12345678` unless changed.
 - T-Box IP: `192.168.1.1`. Protocol: **UDP, port 5000**. Client sends requests;
   server replies to the client's source address/port. (Note: some older
@@ -38,7 +38,7 @@ Therefore:
 2. Echo that MAC in FC requests.
 3. Done. Works alongside the official app (second master) or standalone.
 
-After a factory reset, REDYFX reports MAC `11:11:11:11:11:11` — the official
+After a factory reset, REDYFX reports MAC `11:11:11:11:11:11`; the official
 app must establish a master once before the bridge can operate.
 
 ## 3. Messages
@@ -79,9 +79,9 @@ data isn't ready; just retry.
 | 10 | 0 (const) |
 | 11 | Units: `00` = meters, `01` = feet |
 | 12 | 0 (const) |
-| 13 | Frequency/beam select (per SonarPhony; echoed at REDYFC byte 32): `08` = 200 kHz/20°, `02` = 80 kHz/40° (SP200/SP300 dual beam), `04` = 125 kHz/30° (SP100/T-POD single beam — untested on SP200A) |
+| 13 | Frequency/beam select (per SonarPhony; echoed at REDYFC byte 32): `08` = 200 kHz/20°, `02` = 80 kHz/40° (SP200/SP300 dual beam), `04` = 125 kHz/30° (SP100/T-POD single beam, untested on SP200A) |
 | 14–18 | 0 (const) |
-| 19–20 | **Checksum**: 16-bit LE, additive sum of bytes 0–18. *Note: the PDF's worked example is internally inconsistent — its byte column (max=0xF0) doesn't match its checksum (0x01A7, which balances for max=0x0A/feet/20°). The additive algorithm itself is confirmed by the FX (0xB3) / FV (0xB1) constants and the working ESP32 code.* |
+| 19–20 | **Checksum**: 16-bit LE, additive sum of bytes 0–18. *Note: the PDF's worked example is internally inconsistent: its byte column (max=0xF0) doesn't match its checksum (0x01A7, which balances for max=0x0A/feet/20°). The additive algorithm itself is confirmed by the FX (0xB3) / FV (0xB1) constants and the working ESP32 code.* |
 | 21–26 | Master MAC (from REDYFX bytes 26–31, same order) |
 | 27–28 | 0 (const) |
 
@@ -121,7 +121,7 @@ depth 0 or frozen), and whether packet size varies with beam/frequency (SP200
 units reported 360-byte pings to SonarPhony vs 340 on T-POD, so parse by
 `REDYFC` tag + offsets, never by packet length).
 
-**Conflicts between sources — verify on-unit:**
+**Conflicts between sources (verify on-unit):**
 - Byte 25 (depth fraction): McKeown says hundredths (0x33 = 0.51); SonarPhony
   (T-POD era) reads tenths [0–9] (`depth + byte*0.1`). Watch the byte's
   observed range: values >9 confirm hundredths.
@@ -131,24 +131,24 @@ units reported 360-byte pings to SonarPhony vs 340 on T-POD, so parse by
 - Whether a manual max range makes the 758 echo samples re-span the set range
   (huge shallow-water resolution win) or they always cover 80 m.
 
-### 3.6 FV request/response — optional keep-alive
+### 3.6 FV request/response: optional keep-alive
 
 29-byte request `FV` (checksum 0xB1), 16-byte `REDYFV` reply. Confirmed
 unnecessary for master operation; ignore.
 
-## 3.7 Official app (denesoft.fishfinder) settings — decompiled reference
+## 3.7 Official app (denesoft.fishfinder) settings: decompiled reference
 
 From the official SonarPhone app v4.0.9 (`denesoft.fishfinder`), pulled from
 Rewen's phone and decompiled. The protocol + rendering are in a native `.so`
 (JNI: `NDKMenuOption(2,id,0)` reads option `id`; `NDKSetSonarGain`,
 `NDKSetTemperatureCompensation`, `NDKSetViewMode`, etc.). The Java only shows
-the menu, so byte encodings aren't visible — but the full settings surface is:
+the menu, so byte encodings aren't visible, but the full settings surface is:
 
 | id | Setting | Values |
 |---|---|---|
 | 0 | Gain | 1–100 % (1–120 % on T-POD) |
 | 1 | Depth Range | discrete steps |
-| 2/3 | Upper / Lower depth limit | — |
+| 2/3 | Upper / Lower depth limit | not listed |
 | 20 | Auto Depth Range | off/on |
 | 21 | Bottom Lock | off/on |
 | 5 | Depth Cursor | off/on |
@@ -156,34 +156,34 @@ the menu, so byte encodings aren't visible — but the full settings surface is:
 | 9 | Chart Speed | 10–100 % |
 | 4 | Fish Symbols / Depth | off, symbols, symbols+depth |
 | 10 | Fish Alarm | off, large, large/med, large/med/small |
-| 11 | Depth Alarm | — |
+| 11 | Depth Alarm | not listed |
 | 12 | Battery Alarm | off/on |
 | 13 | Transparency | 0–100 % |
-| 14 | Keel Offset | — |
+| 14 | Keel Offset | not listed |
 | 15 | Display Color | white / blue bkg / grayscale |
 | 16 | Surface Clarity | off/low/med/high |
 | 17 | Noise Filter | off/low/med/high |
 | 101 | TEMP Offset | signed (`NDKSetTemperatureCompensation`) |
 | 100 | Share Tracks | off/on |
-| 18/22 | Language / Serial | — |
+| 18/22 | Language / Serial | not listed |
 
 **Key inference:** the FC packet has only 4 mutable fields (range, units,
-frequency/beam — confirmed by McKeown + SonarPhony). Everything else here —
-gain, surface clarity, noise filter, display colour, fish symbols, bottom
-lock, transparency, keel/temp offset — is therefore **client-side processing
+frequency/beam; confirmed by McKeown + SonarPhony). Everything else here
+(gain, surface clarity, noise filter, display colour, fish symbols, bottom
+lock, transparency, keel/temp offset) is therefore **client-side processing
 the native renderer applies to the raw 758-sample echo**, NOT device commands.
 So our software gain/clarity/noise/offset approach matches the official app;
 these can all be replicated on-device without new protocol knowledge. (TEMP
 Offset is a user setting, which is why McKeown's plain °C and SonarPhony's
-−2 °C can both be "right" — different offsets.)
+−2 °C can both be "right": different offsets.)
 
 ## 4. NMEA 0183 output
 
 Sentences (talker `SD` for sounder, `YX` for transducer temp):
 
-- `$SDDPT,<depth_m>,0.0*hh` — depth in **meters**, transducer offset 0
-- `$SDDBT,<ft>,f,<m>,M,<fa>,F*hh` — depth below transducer, all three units
-- `$YXMTW,<temp_c>,C*hh` — water temperature
+- `$SDDPT,<depth_m>,0.0*hh`: depth in **meters**, transducer offset 0
+- `$SDDBT,<ft>,f,<m>,M,<fa>,F*hh`: depth below transducer, all three units
+- `$YXMTW,<temp_c>,C*hh`: water temperature
 
 Checksum `hh`: XOR of all chars between `$` and `*`, two uppercase hex digits.
 Terminate `\r\n`.
@@ -192,7 +192,7 @@ Rules learned from working setups:
 - Request **meters** from the T-Box and convert; DPT is meters-only and DBT
   wants all three units anyway. Navionics displays in the user's chosen units
   regardless.
-- **Re-emit at least every 5 s even if unchanged** — Navionics clears the
+- **Re-emit at least every 5 s even if unchanged**: Navionics clears the
   depth readout when the feed goes quiet.
 - Emit on every new REDYFC depth, rate-limited to ~1–2 Hz to be polite.
 
@@ -221,7 +221,7 @@ Rules learned from working setups:
   misbehaves.
 - **Navionics setup:** Menu → Paired Devices → + → Host `127.0.0.1`, Port
   `10110`, Protocol TCP.
-- **MAC randomization:** irrelevant — the bridge echoes the *stored master's*
+- **MAC randomization:** irrelevant; the bridge echoes the *stored master's*
   MAC from REDYFX; its own WiFi MAC never matters.
 - **Extras (optional):** log raw REDYFC frames (758-sample echo columns +
   battery voltage) to app storage as a binary/CSV log for later rendering or
@@ -242,7 +242,7 @@ Rules learned from working setups:
 McKeown's client already does WiFi+parse; replace the SeaTalk output with a
 WiFi AP (`WIFI_AP_STA`) broadcasting UDP port 2000. Cost: phone must join the
 ESP's internet-less AP and rely on Android's "keep mobile data when WiFi has
-no internet" behavior — functional but less clean than the specifier approach.
+no internet" behavior. Functional, but less clean than the specifier approach.
 
 ## 7. Validation checklist (step 0, laptop on T-BOX WiFi)
 

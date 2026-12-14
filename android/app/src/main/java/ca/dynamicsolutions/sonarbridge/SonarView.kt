@@ -205,7 +205,7 @@ class SonarView(context: Context) : android.view.View(context) {
         Color.rgb((78 + 177 * t).toInt(), (52 + 92 * t).toInt(), (28 + 2 * t).toInt())
     }
 
-    // Classic: full sonar rainbow on navy, hottest to white — original look;
+    // Classic: full sonar rainbow on navy, hottest to white (original look);
     // bottom uses the same ramp (old units don't separate water from earth)
     private val lutClassic = IntArray(256) { v ->
         when {
@@ -315,7 +315,7 @@ class SonarView(context: Context) : android.view.View(context) {
         return peakI / spm.toFloat()
     }
 
-    /** Catmull-Rom upsample + mild contrast curve, then LUT into colBuf —
+    /** Catmull-Rom upsample + mild contrast curve, then LUT into colBuf:
      *  water palette above the reported bottom, orange monochrome below. */
     private fun expandColumn(samples: ByteArray, depthM: Double) {
         val n = SAMPLES
@@ -522,7 +522,7 @@ class SonarView(context: Context) : android.view.View(context) {
             }
 
             // ---- bottom: the orange-monochrome echo texture (already in the
-            // bitmap, Deeper-style — density IS hardness) plus a thin vector
+            // bitmap, Deeper-style: density IS hardness) plus a thin vector
             // hairline to keep the interface crisp.
             bottomPath.rewind()
             var lastYv = h + dp(8f)

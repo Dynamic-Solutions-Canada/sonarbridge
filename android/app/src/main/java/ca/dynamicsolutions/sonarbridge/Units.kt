@@ -4,7 +4,7 @@ import java.util.Locale
 
 /**
  * Display units for the app UI (status headline, sonar overlay, notification).
- * NMEA output is unaffected — DPT/DBT/MTW carry protocol-mandated units and
+ * NMEA output is unaffected: DPT/DBT/MTW carry protocol-mandated units and
  * Navionics converts on its side.
  */
 object Units {
@@ -64,7 +64,7 @@ object Units {
 
     /**
      * Split for readouts that draw the value big and the unit small: feet mode
-     * returns ("12' 4\"", "") — the ' and " ARE the unit; metres returns
+     * returns ("12' 4\"", "") because the ' and " ARE the unit; metres returns
      * ("12.34", " m").
      */
     fun depthParts(m: Double): Pair<String, String> {

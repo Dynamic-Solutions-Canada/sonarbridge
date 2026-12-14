@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Find and connect the phone's wireless-adb endpoint — retry-hardened.
+"""Find and connect the phone's wireless-adb endpoint, retry-hardened.
 
 Why this exists (vs. the persistent project's adb-discover.py): scanning the
 LAN from WSL2 goes host -> Windows NAT -> LAN, and under a high-concurrency
 SYN flood that path silently DROPS packets. A dropped SYN looks like a closed
-port (connect times out), so a single-pass scan gets FALSE NEGATIVES — it
+port (connect times out), so a single-pass scan gets FALSE NEGATIVES: it
 missed a phone whose adb port was wide open (observed 2026-07-17: port 33769
 in the scanned range reported closed twice).
 
@@ -19,7 +19,7 @@ adb reports it `device`, since the TLS handshake completes a beat after connect)
 
 Seed with the phone's IP (from its Wireless-debugging screen). Don't try to
 find the host by ping-sweep: the Pixel does NOT answer ICMP, so it won't show
-up (observed 2026-07-17 — the phone was at .194, invisible to ping, found
+up (observed 2026-07-17: the phone was at .194, invisible to ping, found
 instantly once its IP was given).
 
 Usage:
@@ -197,7 +197,7 @@ async def main():
             save_state(ep)
             print(ep)
             return 0
-        log(f"  {ep} open but not adb (offline) — skipping")
+        log(f"  {ep} open but not adb (offline), skipping")
 
     log("no adb endpoint found. Is Wireless debugging ON for this network?")
     return 1

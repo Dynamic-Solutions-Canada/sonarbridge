@@ -63,7 +63,7 @@ void SP200AClient::setup() {
   this->apply_style_();
   this->range_m_ = RANGE_STEPS_M[this->range_idx_];
   // bind the UDP diag responder NOW, while sockets/heap are guaranteed
-  // available — a lazy bind can fail permanently once the heap degrades
+  // available; a lazy bind can fail permanently once the heap degrades
   this->diag_responder_();
   ESP_LOGCONFIG(TAG, "SP200A client init (host=%s:%u, diag_sock=%d)", this->host_.c_str(),
                 this->port_, this->diag_sock_);
@@ -287,7 +287,7 @@ void SP200AClient::handle_reply_(const uint8_t *d, int len) {
     this->update_auto_range_(depth);
     this->push_column_(echo, echo_len, depth);
 
-    // publish sensors (throttled to ~2 Hz — plenty for a numeric readout)
+    // publish sensors (throttled to ~2 Hz, plenty for a numeric readout)
     const uint32_t now = millis();
     if (now - this->last_publish_ > 500) {
       this->last_publish_ = now;
@@ -329,7 +329,7 @@ void SP200AClient::build_luts_() {
     this->lut_bottom_m_[v] = pack565((int) (78 + 177 * t), (int) (52 + 92 * t), (int) (28 + 2 * t));
 
     // Classic: full sonar rainbow on navy, hottest to white (bottom uses the
-    // same ramp — old units don't separate water from earth)
+    // same ramp; old units don't separate water from earth)
     uint16_t k;
     if (v < 24) {
       k = this->bg_classic_;
@@ -401,7 +401,7 @@ void SP200AClient::bind_canvas_() {
 }
 
 /** Re-point LVGL at the RGB panel's two framebuffers (DIRECT render mode).
- *  Flushing then swaps scanout on the frame boundary instead of copying —
+ *  Flushing then swaps scanout on the frame boundary instead of copying:
  *  tear-free and one full-frame memcpy cheaper per update. Requires the
  *  forked mipi_rgb (num_fbs=2 + get_frame_buffers). */
 void SP200AClient::enable_direct_render_() {
@@ -548,7 +548,7 @@ void SP200AClient::update_row_map_() {
       i = SAMPLES - 1;
     this->row_sample_[y] = (uint16_t) i;
     // Catmull-Rom tap weights for taps [i-1, i, i+1, i+2] (SonarView's
-    // intensity-space smoothing — this is what makes the marks creamy
+    // intensity-space smoothing; this is what makes the marks creamy
     // instead of banded when one sample spans several rows)
     const float t2 = t * t, t3 = t2 * t;
     this->row_w_[y][0] = 0.5f * (-t + 2.0f * t2 - t3);
@@ -683,7 +683,7 @@ void SP200AClient::draw_fish_label_(int x, float fish_depth_m) {
 }
 
 /** Live A-scope strip on the right edge (magnified newest column + marker).
- *  Uses the precomputed row map — per-row double math is software-emulated
+ *  Uses the precomputed row map: per-row double math is software-emulated
  *  on Xtensa and made this strip absurdly expensive (~50 ms). */
 void SP200AClient::draw_ascope_() {
   if (this->buf16_ == nullptr)
@@ -932,8 +932,8 @@ void SP200AClient::render_pending_() {
 // ============================================================ Phone AP + NMEA
 
 /** Keep an always-on softAP alongside the STA link (Navionics phone connects
- *  here). ESPHome's own `ap:` is fallback-only — it tears the AP down once
- *  the STA connects — so we assert WIFI_MODE_APSTA ourselves and re-assert
+ *  here). ESPHome's own `ap:` is fallback-only (it tears the AP down once
+ *  the STA connects), so we assert WIFI_MODE_APSTA ourselves and re-assert
  *  it whenever ESPHome's wifi manager flips the mode back. */
 void SP200AClient::ensure_softap_() {
   if (!this->ap_enabled_)
@@ -949,7 +949,7 @@ void SP200AClient::ensure_softap_() {
   if (mode == WIFI_MODE_APSTA)
     return;  // already as desired
 
-  // NOTE: requires `wifi: ap:` in YAML — that makes ESPHome create the AP
+  // NOTE: requires `wifi: ap:` in YAML; that makes ESPHome create the AP
   // netif + DHCP glue at init (USE_WIFI_AP); we only keep the mode asserted.
   if (esp_wifi_set_mode(WIFI_MODE_APSTA) != ESP_OK)
     return;
@@ -1126,7 +1126,7 @@ void SP200AClient::wifi_adopt(const std::string &ssid) {
 
 // ============================================================ Diagnostics
 
-/** UDP :19998 — reply to any datagram with one status line. Needs only a
+/** UDP :19998: reply to any datagram with one status line. Needs only a
  *  single loop iteration, so it works when the TCP servers are starved. */
 void SP200AClient::diag_responder_() {
   if (this->diag_sock_ < 0) {

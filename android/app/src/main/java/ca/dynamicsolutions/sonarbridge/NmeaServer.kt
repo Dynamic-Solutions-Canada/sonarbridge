@@ -85,7 +85,7 @@ class NmeaServer(
     fun broadcast(payload: ByteArray) {
         for (c in clients) {
             if (!c.queue.offer(payload)) {
-                // ~32 backlogged payloads: reader is stuck — cut it loose
+                // ~32 backlogged payloads: reader is stuck, so cut it loose
                 c.dead = true
                 try {
                     c.socket.close()

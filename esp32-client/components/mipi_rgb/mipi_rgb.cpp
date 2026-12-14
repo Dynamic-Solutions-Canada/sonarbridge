@@ -132,7 +132,7 @@ void MipiRgb::common_setup_() {
   esp_lcd_rgb_panel_config_t config{};
   config.flags.fb_in_psram = 1;
   config.bounce_buffer_size_px = this->width_ * 10;
-  // FORK: two framebuffers for tear-free LVGL DIRECT-mode rendering — the
+  // FORK: two framebuffers for tear-free LVGL DIRECT-mode rendering: the
   // esp_lcd RGB driver switches scanout (no copy) when draw_bitmap is given a
   // pointer inside a framebuffer, synced at the frame boundary.
   config.num_fbs = 2;
@@ -251,7 +251,7 @@ void MipiRgb::write_to_display_(int x_start, int y_start, int w, int h, const ui
   //   driver switch scanout at the frame boundary instead of copying into
   //   the live buffer.
   // - Small-region flush (labels/chips): write the region into BOTH
-  //   framebuffers directly — a fraction of a millisecond, and shear inside
+  //   framebuffers directly: a fraction of a millisecond, and shear inside
   //   a label-sized region is imperceptible. (Safe because bounce buffers
   //   are enabled: scanout refill reads the fbs via CPU, staying coherent
   //   with these cached writes.)

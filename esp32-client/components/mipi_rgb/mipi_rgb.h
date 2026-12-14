@@ -35,7 +35,7 @@ class MipiRgb : public display::Display {
   void set_color_mode(display::ColorOrder color_mode) { this->color_mode_ = color_mode; }
 
   // FORK: the panel's two PSRAM framebuffers (nullptr until setup). LVGL can
-  // render into these directly (DIRECT mode) — flushing a pointer inside a
+  // render into these directly (DIRECT mode); flushing a pointer inside a
   // framebuffer makes the esp_lcd driver switch scanout instead of copying.
   void get_frame_buffers(void **fb0, void **fb1) {
     *fb0 = this->frame_buffers_[0];

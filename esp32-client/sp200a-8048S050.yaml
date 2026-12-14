@@ -8,7 +8,7 @@ substitutions:
 esphome:
   name: ${name}
   on_boot:
-    # Plain C++ only. NEVER put lvgl.*.update actions here — LVGL actions from
+    # Plain C++ only. NEVER put lvgl.*.update actions here: LVGL actions from
     # boot context wedge the main loop before it starts (hard-learned).
     # Widget sync happens in settings_page on_load instead.
     - priority: -100
@@ -128,7 +128,7 @@ wifi:
 api:
   reboot_timeout: 0s
 
-# No OTA password — matches the existing common.yaml convention (the running
+# No OTA password; matches the existing common.yaml convention (the running
 # firmware has none, and adding one now would break the next dashboard flash).
 ota:
   - platform: esphome
@@ -377,7 +377,7 @@ lvgl:
             y: 0
             width: 800
             height: 480
-        # depth/temp/battery readout (top-left): no box — white text with a
+        # depth/temp/battery readout (top-left): no box, white text with a
         # 4-way black outline (shadow copies at +/-3px in each direction)
         - obj:
             x: 10

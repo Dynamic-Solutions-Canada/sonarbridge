@@ -25,7 +25,7 @@ object Sp200a {
      * FC request: settings + master MAC + additive 16-bit LE checksum of bytes 0..18.
      * MAC sits at 21..26, outside the checksummed range.
      */
-    // byte 13: transducer frequency/beam selection (SonarPhony findings —
+    // byte 13: transducer frequency/beam selection (SonarPhony findings;
     // the value is echoed back at REDYFC byte 32)
     const val BEAM_200KHZ_20DEG = 0x08 // SP200/SP300 narrow
     const val BEAM_80KHZ_40DEG = 0x02 // SP200/SP300 wide
@@ -63,7 +63,7 @@ object Sp200a {
         data class RedyFx(val serial: String, val mac: ByteArray) : Reply()
         data class RedyFc(
             val size: Int,
-            val unitsFeet: Boolean, // byte 21: units actually in effect — authoritative
+            val unitsFeet: Boolean, // byte 21: units actually in effect, authoritative
             val depth: Double, // in the units of byte 21
             val tempC: Int, // always °C regardless of units (per PDF)
             val vBatt: Double,

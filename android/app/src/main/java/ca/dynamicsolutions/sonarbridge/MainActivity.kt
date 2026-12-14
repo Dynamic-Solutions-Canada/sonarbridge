@@ -128,7 +128,7 @@ class MainActivity : AppCompatActivity() {
             navBar = bottom
         }
         // targetSdk 35 enforces edge-to-edge (no automatic fitting), so pad the
-        // whole UI in from the system bars + display cutout — otherwise the
+        // whole UI in from the system bars + display cutout; otherwise the
         // content draws under the clock/notifications and the gesture bar.
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
             val bars = insets.getInsets(

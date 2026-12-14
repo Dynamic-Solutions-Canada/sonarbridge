@@ -9,7 +9,7 @@ object Nmea {
         return "\$$body*${String.format(Locale.US, "%02X", cs)}\r\n"
     }
 
-    /** DPT + DBT + MTW; depth in meters, temp in °C. Locale pinned — NMEA wants '.' decimals. */
+    /** DPT + DBT + MTW; depth in meters, temp in °C. Locale pinned: NMEA wants '.' decimals. */
     fun forDepthTemp(depthM: Double, tempC: Double): String {
         val ft = depthM * 3.28084
         val fa = depthM * 0.546807

@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends unzip curl ca-c
 ENV ANDROID_HOME=/opt/android-sdk
 ENV PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
 
-# cmdline-tools are Java — architecture-independent
+# cmdline-tools are Java, so architecture-independent
 RUN mkdir -p $ANDROID_HOME/cmdline-tools \
     && curl -sL -o /tmp/clt.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip \
     && unzip -q /tmp/clt.zip -d $ANDROID_HOME/cmdline-tools \

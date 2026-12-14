@@ -10,7 +10,7 @@ DEPENDENCIES = ["wifi", "lvgl"]
 AUTO_LOAD = ["sensor"]
 CODEOWNERS = ["@RyanEwen"]
 
-# Plain string keys / constants — robust across ESPHome versions (some of these
+# Plain string keys / constants, robust across ESPHome versions (some of these
 # aren't exported from esphome.const in every release).
 CONF_HOST = "host"
 CONF_PORT = "port"

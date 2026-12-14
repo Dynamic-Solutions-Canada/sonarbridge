@@ -79,7 +79,7 @@ class SP200AClient : public Component {
 
   // Hand over the YAML-declared canvas widget (call from on_boot lambda):
   //   id(sonar).set_canvas((lv_obj_t *) id(waterfall_cv));
-  // Only stores the pointer — the actual bind (buffer lookup, ring alloc,
+  // Only stores the pointer; the actual bind (buffer lookup, ring alloc,
   // overlay creation) runs on the first loop() iteration, never inside
   // on_boot: LVGL calls from boot context wedge the main loop.
   void set_canvas(lv_obj_t *canvas) { this->pending_canvas_ = canvas; }
@@ -117,7 +117,7 @@ class SP200AClient : public Component {
   // ---- rendering ----
   // Data path is decoupled from the render path: push_column_() stores columns
   // at stream rate (~12 Hz); render_pending_() batches them onto the canvas at
-  // ~4 Hz with ONE invalidate — a full-canvas recomposite per column would
+  // ~4 Hz with ONE invalidate. A full-canvas recomposite per column would
   // saturate the CPU (PSRAM bandwidth is shared with the RGB panel DMA).
   void build_luts_();
   void apply_style_();  // point active LUTs/bg at the selected palette
@@ -234,7 +234,7 @@ class SP200AClient : public Component {
   lv_obj_t *tick_lbl_[MAX_TICKS]{};
   lv_obj_t *unit_lbl_{nullptr};
 
-  // range state (metres) — mirrors SonarView
+  // range state (metres), mirrors SonarView
   bool auto_range_{true};
   int range_idx_{2};
   double range_m_{10.0};

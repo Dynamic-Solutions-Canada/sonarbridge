@@ -103,7 +103,7 @@ class BridgeService : Service() {
         }
 
         val settings = AppSettings(this)
-        // exact SSID wins if given; otherwise a prefix pattern — the system
+        // exact SSID wins if given; otherwise a prefix pattern, and the system
         // connect dialog lists all matching APs in range (the "picker")
         val ssid = intent?.getStringExtra("ssid")
         val pattern = if (ssid != null) {
@@ -220,7 +220,7 @@ class BridgeService : Service() {
             }
 
             override fun onLost(network: Network) {
-                log("WIFI onLost — waiting for AP to return")
+                log("WIFI onLost: waiting for AP to return")
                 sonarJob?.cancel()
                 sonarJob = null
                 setPhase("WIFI_WAIT")
@@ -229,9 +229,9 @@ class BridgeService : Service() {
             override fun onUnavailable() {
                 // terminal: the user cancelled the connect dialog, or the AP
                 // couldn't be joined. Don't silently retry (that re-pops the
-                // system dialog) or sit in a fake "connected" state — stop so
+                // system dialog) or sit in a fake "connected" state. Stop so
                 // the UI returns to Connect and the user decides to retry.
-                log("WIFI onUnavailable — connect cancelled or failed; stopping")
+                log("WIFI onUnavailable: connect cancelled or failed; stopping")
                 stopSelf()
             }
         }
@@ -271,7 +271,7 @@ class BridgeService : Service() {
                             if (reply.mac.contentEquals(Sp200a.SENTINEL_MAC)) {
                                 setPhase("NEED_MASTER")
                                 if (!needMasterLogged) {
-                                    log("master MAC is 11:11… sentinel — factory-reset unit; run the official SonarPhone app once to establish a master, leaving bridge polling")
+                                    log("master MAC is 11:11… sentinel (factory-reset unit); run the official SonarPhone app once to establish a master, leaving bridge polling")
                                     needMasterLogged = true
                                 }
                             } else {
@@ -318,7 +318,7 @@ class BridgeService : Service() {
                         log("FC sent (meters, auto-range, 20deg)")
                     }
                     if (now - lastFrame > 15_000) {
-                        log("REDYFC silent >15 s — back to DISCOVER")
+                        log("REDYFC silent >15 s, back to DISCOVER")
                         break
                     }
                     val pkt = DatagramPacket(buf, buf.size)
@@ -337,7 +337,7 @@ class BridgeService : Service() {
                             val rawM = if (reply.unitsFeet) reply.depth * 0.3048 else reply.depth
                             val depthM = rawM + Units.keelOffsetM // keel offset at source
                             if (reply.unitsFeet && !unitsWarned) {
-                                log("WARNING: T-Box reports FEET despite meters request — converting per-frame")
+                                log("WARNING: T-Box reports FEET despite meters request; converting per-frame")
                                 unitsWarned = true
                             }
                             BridgeState.update {
@@ -396,7 +396,7 @@ class BridgeService : Service() {
     /**
      * Synthesizes a plausible sonar feed (wandering bottom, surface clutter,
      * the occasional fish) so the NMEA path and the chart view can be
-     * exercised — including Navionics pairing — without the T-Box.
+     * exercised (including Navionics pairing) without the T-Box.
      */
     private suspend fun demoLoop() {
         log("demo data generator running (no sonar hardware)")
@@ -434,7 +434,7 @@ class BridgeService : Service() {
                     .toInt().coerceIn(24, 255).toByte()
             }
             // sub-bottom tail: hard bottoms keep echoing far down (thick
-            // glow), soft ones die out fast (thin shell) — the Deeper cue
+            // glow), soft ones die out fast (thin shell): the Deeper cue
             var tail = peak - 45 * decay
             var i = bandEnd
             while (i < col.size && tail > 18) {

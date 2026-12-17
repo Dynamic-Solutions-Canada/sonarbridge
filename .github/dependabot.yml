@@ -16,6 +16,12 @@ updates:
       all-deps:
         patterns:
           - "*"
+      # The groups above cover only the weekly updates, so security updates need their own (HYG-8).
+      # Majors stay out of it, and get a pull request each.
+      gradle-security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -25,3 +31,7 @@ updates:
       all-deps:
         patterns:
           - "*"
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
